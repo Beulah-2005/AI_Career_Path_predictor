@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Career Prediction Result</h1>
+
+    <h2>Hello, {{ name }}</h2>
+
+    <hr>
+
+    <h3>🎯 Recommended Career</h3>
+    <h2>{{ career }}</h2>
+
+    <h3>⭐ Career Match Score</h3>
+
+    <div style="width:100%; background:#ddd; border-radius:10px; margin-bottom:20px;">
+        <div style="width:{{ score }}; background:#22c55e; color:white; text-align:center; padding:10px; border-radius:10px;">
+            {{ score }}
+        </div>
+    </div>
+
+    <h3>📚 Recommended Skills</h3>
+
+    <ul style="list-style:none; padding:0;">
+        {% for skill in skills %}
+            <li>✔ {{ skill }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>🎓 Recommended Course</h3>
+    <p>{{ course }}</p>
+
+    <h3>💡 Career Tip</h3>
+    <p>{{ tip }}</p>
+
+    <h3>💰 Expected Salary</h3>
+    <p>{{ salary }}</p>
+
+    <h3>📊 Your CGPA</h3>
+    <p>{{ cgpa }}</p>
+
+    <br>
+
+    <a href="/login">
+        <button>Predict Again</button>
+    </a>
+
+</div>
+
+</body>
+</html>

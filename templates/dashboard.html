@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Predictor Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Career Predictor</h1>
+
+    <h2>Welcome, {{ session.get('user', 'User') }}</h2>
+
+    <!-- Statistics Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <h2>{{ total }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Python</h3>
+            <h2>{{ python_count }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Java</h3>
+            <h2>{{ java_count }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Data Analyst</h3>
+            <h2>{{ data_count }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Chart -->
+
+
+    <hr>
+
+    <p>Fill in your details to get your career prediction.</p>
+
+    <form action="/predict" method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Your Name"
+               required>
+
+        <br><br>
+
+        <input type="number"
+               step="0.01"
+               name="cgpa"
+               placeholder="Enter CGPA"
+               required>
+
+        <br><br>
+
+        <select name="skill" required>
+
+            <option value="">Select Your Skill</option>
+
+            <option value="Python">Python</option>
+
+            <option value="Java">Java</option>
+
+            <option value="SQL">SQL</option>
+
+            <option value="Web Development">Web Development</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">Predict Career</button>
+
+    </form>
+
+    <br>
+
+    <a href="/history">
+        <button>📋 Prediction History</button>
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>

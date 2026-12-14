@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📋 Prediction History</h1>
+   <form action="/history" method="GET" style="margin-bottom:20px;">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Name, Skill or Career"
+        value="{{ search or '' }}"
+    >
+
+    <div style="display:inline-flex; gap:10px; margin-left:10px;">
+        <button type="submit">🔍 Search</button>
+
+        <a href="/history">
+            <button type="button">Clear</button>
+        </a>
+    </div>
+
+</form>
+    <table border="1" cellpadding="10" cellspacing="0" style="width:100%; border-collapse:collapse;">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Skill</th>
+            <th>Career</th>
+            <th>Score</th>
+            <th>Date & Time</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>
+                <a href="/delete/{{ row[0] }}">
+                    <button>🗑 Delete</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br><a href="/export">
+    <button>📥 Export CSV</button>
+</a>
+
+<br><br>
+
+    <a href="/dashboard">
+        <button>⬅ Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>
