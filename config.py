@@ -1,4 +1,7 @@
-MYSQL_HOST = "localhost"
-MYSQL_USER = "root"
-MYSQL_PASSWORD = "Beulah@2005"
-MYSQL_DB = "ai_career_predictor"
+import os
+
+MYSQL_HOST = os.getenv("MYSQLHOST", "localhost")
+MYSQL_USER = os.getenv("MYSQLUSER", "root")
+MYSQL_PASSWORD = os.getenv("MYSQLPASSWORD", "")
+MYSQL_DB = os.getenv("MYSQLDATABASE", "railway")
+MYSQL_PORT = int(os.getenv("MYSQLPORT", "3306"))
