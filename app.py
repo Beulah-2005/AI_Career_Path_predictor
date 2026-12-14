@@ -245,23 +245,20 @@ def dashboard():
         data_count=data_count,
         web_count=web_count
     )
-
 @app.route("/delete/<int:id>")
 def delete(id):
-
     cursor = mysql.connection.cursor()
 
     cursor.execute(
-
-        "DELETE FROM predictions WHERE id = %s"
-        (id)
+        "DELETE FROM predictions WHERE id = %s",
+        (id,)
     )
 
     mysql.connection.commit()
     cursor.close()
 
     return redirect("/history")
+
+
 if __name__ == "__main__":
     app.run(debug=True)
-
-
