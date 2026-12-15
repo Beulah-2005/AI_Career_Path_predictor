@@ -63,5 +63,4 @@ GitHub: https://github.com/Beulah-2005
 
 ## 🌐 Live Demo
 
-Live Website:
-https://<nee-render-url>.onrender.com
+[Click here to use AI Career Path Predictor](https://ai-career-path-predictor.onrender.com)
